@@ -87,6 +87,9 @@
   }
   </script>
 
+  <!-- Google AdSense Script (Commented out for AdSense review) -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
   <!-- Favicon & Stylesheet -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="style.css?v=2.0">
@@ -161,7 +164,28 @@
   </header>
 
   <!-- Main Container -->
-  <main class="container main-layout">
+  <!-- 3-Banner Layout Wrapper with Flank Sidebars -->
+  <div class="page-layout-wrapper">
+    <!-- Left AdSense Flank (Commented out for review) -->
+    <!--
+    <aside class="adsense-flank adsense-left" aria-label="Advertisement Left">
+      <div class="ad-slot-box">
+        <span class="ad-tag">Advertisement</span>
+        <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1010101001"></ins>
+        <small style="color:#94a3b8;">160x600 Skyscraper</small>
+      </div>
+    </aside>
+    -->
+
+    <div class="main-content-area">
+      <!-- Mobile Top Ad Slot (Commented out for review) -->
+      <!--
+      <div class="adsense-mobile-slot">
+        <span class="ad-tag">Advertisement</span>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1010101002" data-ad-format="auto"></ins>
+      </div>
+      -->
+  <main class="container main-layout" style="padding-top:0;">
     <!-- Top 3 Featured Cards: Current Time, Time Zones, Calendar -->
     <section class="cards-row-top" id="current-time">
       <!-- 1. Current Time Card -->
@@ -791,6 +815,19 @@
       </div>
     </section>
   </main>
+    </div><!-- end main-content-area -->
+
+    <!-- Right AdSense Flank (Commented out for review) -->
+    <!--
+    <aside class="adsense-flank adsense-right" aria-label="Advertisement Right">
+      <div class="ad-slot-box">
+        <span class="ad-tag">Advertisement</span>
+        <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1010101003"></ins>
+        <small style="color:#94a3b8;">160x600 Skyscraper</small>
+      </div>
+    </aside>
+    -->
+  </div><!-- end page-layout-wrapper -->
 
   <!-- Location Change Modal -->
   <div class="modal-overlay hidden" id="locationModal">

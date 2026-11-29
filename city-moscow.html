@@ -29,6 +29,18 @@
     }
   }
   </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FRNKQMMTG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6FRNKQMMTG');
+  </script>
+  <!-- Google Search Console Verification Placeholder -->
+  <meta name="google-site-verification" content="GSC_VERIFICATION_TOKEN_PENDING">
+  <!-- Google AdSense Script (Commented out for AdSense review) -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
 </head>
 <body>
   <!-- Top Header Navigation -->
@@ -99,7 +111,28 @@
   </header>
 
   <!-- Main Container -->
-  <main class="container main-layout" style="padding-top:20px;">
+  <!-- 3-Banner Layout Wrapper with Flank Sidebars -->
+  <div class="page-layout-wrapper">
+    <!-- Left AdSense Flank (Commented out for review) -->
+    <!--
+    <aside class="adsense-flank adsense-left" aria-label="Advertisement Left">
+      <div class="ad-slot-box">
+        <span class="ad-tag">Advertisement</span>
+        <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1010101040"></ins>
+        <small style="color:#94a3b8;">160x600 Skyscraper</small>
+      </div>
+    </aside>
+    -->
+
+    <div class="main-content-area">
+      <!-- Mobile Top Ad Slot (Commented out for review) -->
+      <!--
+      <div class="adsense-mobile-slot">
+        <span class="ad-tag">Advertisement</span>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1010101041" data-ad-format="auto"></ins>
+      </div>
+      -->
+  <main class="container main-layout" style="padding-top:0;">
     <!-- Breadcrumb & Top Search Bar -->
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
       <nav style="font-size:0.85rem; color:#64748b;" aria-label="Breadcrumb">
@@ -347,6 +380,19 @@
       </div>
     </div>
   </main>
+    </div><!-- end main-content-area -->
+
+    <!-- Right AdSense Flank (Commented out for review) -->
+    <!--
+    <aside class="adsense-flank adsense-right" aria-label="Advertisement Right">
+      <div class="ad-slot-box">
+        <span class="ad-tag">Advertisement</span>
+        <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1010101042"></ins>
+        <small style="color:#94a3b8;">160x600 Skyscraper</small>
+      </div>
+    </aside>
+    -->
+  </div><!-- end page-layout-wrapper -->
 
   <!-- Global Footer -->
   <footer class="footer" style="background:#0f172a; color:#cbd5e1; padding:3rem 0 1.5rem 0; margin-top:3rem;">
