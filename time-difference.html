@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Difference Calculator & Meeting Planner — Compare Hours Between Cities | GetTimeAndDate</title>
+  <meta name="description" content="Calculate exact time difference between any two cities or timezones. Plan international meetings with 0ms latency and find overlapping business working hours.">
+  <meta name="keywords" content="time difference calculator, time zone converter, compare city times, meeting planner, time difference between new york and london, hours difference">
+  <link rel="canonical" href="https://gettimeanddate.com/time-difference.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Google tag (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FRNKQMMTG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6FRNKQMMTG');
+  </script>
+
+  <!-- Google AdSense Script (Commented out for AdSense review) -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <link rel="stylesheet" href="style.css?v=2.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- FAQ Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is time difference between two locations calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Time difference is determined by subtracting the UTC offset of the origin location from the destination location. If City A is UTC+5:30 and City B is UTC-5:00, City A is 10 hours and 30 minutes ahead of City B."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this calculator handle daylight saving time changes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, our client-side engine automatically detects active DST in both locations so your meeting times and hour comparisons are always 100% accurate."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+    <!-- Top Header Navigation -->
+  <header class="header">
+    <div class="top-nav-wrap">
+      <div class="container top-nav">
+        <div class="logo-area">
+          <a href="index.html" class="custom-brand-logo" aria-label="GetTimeAndDate Homepage">
+            <div class="brand-logo-icon">
+              <svg viewBox="0 0 48 48" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gtdBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="50%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="gtdAccentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <!-- Modern Dynamic Outer Ring -->
+  <circle cx="24" cy="24" r="21" stroke="url(#gtdBrandGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="115 15"/>
+  <circle cx="24" cy="24" r="16.5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Cardinal Time/Date Markers -->
+  <circle cx="24" cy="11.5" r="1.8" fill="#2563eb"/>
+  <circle cx="36.5" cy="24" r="1.8" fill="#0284c7"/>
+  <circle cx="24" cy="36.5" r="1.8" fill="#06b6d4"/>
+  <circle cx="11.5" cy="24" r="1.8" fill="#2563eb"/>
+  <!-- Clock Hands (10:10 precision position) -->
+  <line x1="24" y1="24" x2="17" y2="17" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="24" y1="24" x2="31" y2="17" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Dynamic Gold Seconds Hand / Compass Needle -->
+  <line x1="21.5" y1="27" x2="28" y2="19" stroke="url(#gtdAccentGrad)" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Center Jewel Hub -->
+  <circle cx="24" cy="24" r="3.2" fill="#1e293b"/>
+  <circle cx="24" cy="24" r="1.2" fill="#ffffff"/>
+  <!-- Spark/Date Accent Node -->
+  <circle cx="39" cy="9" r="3.5" fill="url(#gtdAccentGrad)"/>
+  <path d="M39 7.2V10.8M37.2 9H40.8" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round"/>
+</svg>
+            </div>
+            <div class="brand-title-wrap">
+              <div class="brand-main-title">GetTime<span class="brand-accent">And</span>Date</div>
+              <div class="brand-subtitle">World Precision Time &amp; Global Clocks</div>
+            </div>
+          </a>
+        </div>
+        <div class="banner-area"></div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Bar with Color-Coded Pastel Pills & Active States -->
+    <nav class="main-nav-bar">
+      <div class="container nav-content">
+        <ul class="nav-links">
+          <li class="nav-item-home"><a href="index.html"><i class="fa-regular fa-clock"></i> Home</a></li>
+          <li class="nav-item-world-clock"><a href="world-clock.html"><i class="fa-solid fa-earth-americas"></i> World Clock</a></li>
+          <li class="nav-item-converter"><a href="timezone-converter.html"><i class="fa-solid fa-repeat"></i> Time Zone Converter</a></li>
+          <li class="nav-item-timezones"><a href="time-zones.html"><i class="fa-regular fa-compass"></i> Time Zones Map</a></li>
+          <li class="nav-item-difference active"><a href="time-difference.html" active><i class="fa-solid fa-calculator"></i> Time Difference</a></li>
+          <li class="nav-item-calculator"><a href="date-calculator.html"><i class="fa-solid fa-calendar-check"></i> Date Calculator</a></li>
+          <li class="nav-item-stopwatch"><a href="stopwatch.html"><i class="fa-solid fa-stopwatch"></i> Stopwatch &amp; Timer</a></li>
+          <li class="nav-item-calendar"><a href="calendar.html"><i class="fa-regular fa-calendar-days"></i> Online Calendar</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 3-Banner Layout Wrapper with Flank Sidebars -->
+  <div class="page-layout-wrapper">
+    <!-- Left AdSense Flank (Commented out for review) -->
+    <!--
+    <aside class="adsense-flank adsense-left" aria-label="Advertisement Left">
+      <div class="ad-slot-box">
+        <span class="ad-tag">Advertisement</span>
+        <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1010101020"></ins>
+        <small style="color:#94a3b8;">160x600 Skyscraper</small>
+      </div>
+    </aside>
+    -->
+
+    <main class="main-content-area">
+      <!-- Hero -->
+      <section class="tool-hero">
+        <span class="tool-hero-badge"><i class="fa-solid fa-handshake"></i> International Meeting Planner</span>
+        <h1>Time Difference Calculator — Compare Two Cities & Zones</h1>
+        <p>
+          Find the exact hour and minute difference between any two world locations. Compare working hours side by side to coordinate remote teams, Zoom calls, and client meetings effortlessly.
+        </p>
+      </section>
+
+      <!-- Mobile Top Ad Slot (Commented out for review) -->
+      <!--
+      <div class="adsense-mobile-slot">
+        <span class="ad-tag">Advertisement</span>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1010101021" data-ad-format="auto"></ins>
+      </div>
+      -->
+
+      <!-- Tool Card -->
+      <div class="tool-workspace-card">
+        <div class="form-grid-2">
+          <div>
+            <label class="input-label" for="citySelectFrom"><i class="fa-solid fa-location-dot" style="color:#2563eb;"></i> Origin Location (City 1)</label>
+            <select id="citySelectFrom" class="modern-select"></select>
+            <div id="fromTimePreview" style="margin-top:8px; font-weight:700; color:#1e293b; font-size:1.1rem; font-family:monospace;">--:--:--</div>
+          </div>
+          <div>
+            <label class="input-label" for="citySelectTo"><i class="fa-solid fa-plane-arrival" style="color:#10b981;"></i> Target Location (City 2)</label>
+            <select id="citySelectTo" class="modern-select"></select>
+            <div id="toTimePreview" style="margin-top:8px; font-weight:700; color:#1e293b; font-size:1.1rem; font-family:monospace;">--:--:--</div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; margin-top:1rem;">
+          <button id="swapBtn" class="btn-action-primary" style="background:#475569;"><i class="fa-solid fa-arrow-right-arrow-left"></i> Swap Locations</button>
+        </div>
+
+        <!-- Result Box -->
+        <div class="result-display-box blue-theme" id="diffResultBox">
+          <div class="result-header"><i class="fa-solid fa-clock"></i> Exact Time Difference</div>
+          <div class="result-big-value" id="diffText">Calculating...</div>
+          <div class="result-details-grid">
+            <div class="result-detail-item">
+              <span class="label">Origin UTC Offset</span>
+              <span class="val" id="originUtc">--</span>
+            </div>
+            <div class="result-detail-item">
+              <span class="label">Target UTC Offset</span>
+              <span class="val" id="targetUtc">--</span>
+            </div>
+            <div class="result-detail-item">
+              <span class="label">Overlap Working Hours</span>
+              <span class="val" id="overlapHours">3.5 Hours</span>
+            </div>
+            <div class="result-detail-item">
+              <span class="label">Date Shift Status</span>
+              <span class="val" id="dateShiftStatus">Same Day</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 24-Hour Visual Schedule Timeline Table -->
+        <h3 style="margin:2rem 0 1rem 0; font-size:1.15rem; color:#1e293b;"><i class="fa-solid fa-calendar-days"></i> 24-Hour Interactive Overlap Visualizer</h3>
+        <p style="font-size:0.9rem; color:#64748b; margin-bottom:1rem;">
+          Green indicates standard business working hours (9:00 AM – 6:00 PM). Yellow indicates early/late hours. Dark indicates nighttime.
+        </p>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; text-align:center; font-size:0.82rem;" id="timelineTable">
+            <!-- Populated via JS -->
+          </table>
+        </div>
+      </div>
+
+      <!-- SEO Article -->
+      <article class="seo-article-card">
+        <h2><i class="fa-solid fa-lightbulb"></i> How to Successfully Schedule Across Time Zones</h2>
+        <p>
+          Managing international projects across continents often feels like solving a puzzle. An innocent "9:00 AM" request from your London branch could translate to a 2:30 PM afternoon session for your teams in Bengaluru or a painful 4:00 AM wake-up in San Francisco.
+        </p>
+        <h3>Finding The "Golden Hour" of Overlap</h3>
+        <p>
+          The secret to sustainable remote work is locating shared business hours (the "Golden Window"). For instance, between Western Europe (GMT/CET) and India (IST), the ideal overlap typically falls between <strong>1:30 PM and 5:30 PM IST</strong> (8:00 AM to 12:00 PM London time). By utilizing our interactive visualizer above, team leaders can quickly reserve shared work slots without disrupting sleep schedules.
+        </p>
+
+        <!-- FAQs -->
+        <h2 style="margin-top:2.5rem;"><i class="fa-solid fa-circle-question"></i> Time Difference FAQs</h2>
+        <div class="faq-accordion-box">
+          <div class="faq-item">
+            <div class="faq-question">What is the time difference between India and the USA? <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">
+              During US Eastern Standard Time (winter), New York (EST) is 10 hours and 30 minutes behind India (IST). During Eastern Daylight Time (summer), New York (EDT) is 9 hours and 30 minutes behind India. California (PST/PDT) is 12.5 to 13.5 hours behind India.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">What is the time difference between India and the UK? <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">
+              When the UK is on standard GMT (winter), India is 5 hours and 30 minutes ahead of the UK. When the UK shifts to British Summer Time (BST, UTC+1), India is only 4 hours and 30 minutes ahead.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">What is the International Date Line (IDL)? <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">
+              The International Date Line is an imaginary boundary roughly following the 180° meridian in the Pacific Ocean. Crossing the line eastward subtracts 24 hours (going back one calendar day), while crossing westward advances one day forward.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bottom Leaderboard Ad Slot (Commented out for Review) -->
+      <!--
+      <div class="adsense-leaderboard-bottom">
+        <span class="ad-tag">Advertisement</span>
+        <ins class="adsbygoogle" style="display:inline-block;width:728px;height:90px" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1010101022"></ins>
+        <small style="color:#94a3b8;">728x90 Bottom Leaderboard</small>
+      </div>
+      -->
+    </main>
+
+    <!-- Right AdSense Flank (Commented out for Review) -->
+    <!--
+    <aside class="adsense-flank adsense-right" aria-label="Advertisement Right">
+      <div class="ad-slot-box">
+        <span class="ad-tag">Advertisement</span>
+        <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1010101023"></ins>
+        <small style="color:#94a3b8;">160x600 Skyscraper</small>
+      </div>
+    </aside>
+    -->
+  </div>
+
+  <!-- Global Footer -->
+  <footer class="footer" style="background:#0f172a; color:#cbd5e1; padding:3rem 0 1.5rem 0; margin-top:3rem;">
+    <div class="container footer-content" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:2rem;">
+      <div class="footer-col">
+        <div style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.75rem;">GetTime<span style="color:#38bdf8;">AndDate</span></div>
+        <p style="font-size:0.9rem; line-height:1.6; color:#94a3b8;">
+          Free, high-precision international world clock, timezone converter, and calendar suite running 100% client-side with zero tracking and zero latency.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4 style="color:#ffffff; margin-bottom:1rem; font-size:1rem;">Core Tools</h4>
+        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.5rem;">
+          <li><a href="world-clock.html" style="color:#94a3b8;">World Clock</a></li>
+          <li><a href="time-zones.html" style="color:#94a3b8;">Time Zone Map</a></li>
+          <li><a href="time-difference.html" style="color:#94a3b8;">Time Difference Calculator</a></li>
+          <li><a href="date-calculator.html" style="color:#94a3b8;">Date Calculator</a></li>
+          <li><a href="calendar.html" style="color:#94a3b8;">Monthly Calendars</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 style="color:#ffffff; margin-bottom:1rem; font-size:1rem;">Popular Comparisons</h4>
+        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.5rem;">
+          <li><a href="time-difference.html" style="color:#94a3b8;">New York to London Time</a></li>
+          <li><a href="time-difference.html" style="color:#94a3b8;">India to USA Time Difference</a></li>
+          <li><a href="time-difference.html" style="color:#94a3b8;">Dubai to London Difference</a></li>
+          <li><a href="time-difference.html" style="color:#94a3b8;">Sydney to Tokyo Difference</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 style="color:#ffffff; margin-bottom:1rem; font-size:1rem;">Legal & Trust</h4>
+        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.5rem;">
+          <li><a href="about.html" style="color:#94a3b8;">About Us</a></li>
+          <li><a href="privacy.html" style="color:#94a3b8;">Privacy Policy</a></li>
+          <li><a href="terms.html" style="color:#94a3b8;">Terms of Service</a></li>
+          <li><a href="contact.html" style="color:#94a3b8;">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" style="border-top:none; margin-top:2.5rem; padding-top:1.5rem; text-align:center; font-size:0.85rem; color:#64748b;">
+      <p style="margin:0; line-height:1.6;">&copy; <span id="currentYear">2026</span> <strong>GetTimeAndDate</strong>. All rights reserved. Website UI, Layout &amp; Algorithms Protected by Copyright. <span style="color:#38bdf8; font-weight:600; margin-left:8px;">Instant Speed &bull; 100% Private &amp; Secure Client-Side Engine</span></p>
+    </div>
+  </footer>
+
+  <script src="cities-data.js"></script>
+  <script>
+    let is24HourFormat = true;
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    const fromSelect = document.getElementById('citySelectFrom');
+    const toSelect = document.getElementById('citySelectTo');
+    const fromPreview = document.getElementById('fromTimePreview');
+    const toPreview = document.getElementById('toTimePreview');
+    const diffText = document.getElementById('diffText');
+    const originUtc = document.getElementById('originUtc');
+    const targetUtc = document.getElementById('targetUtc');
+    const overlapHours = document.getElementById('overlapHours');
+    const dateShiftStatus = document.getElementById('dateShiftStatus');
+    const swapBtn = document.getElementById('swapBtn');
+    const timelineTable = document.getElementById('timelineTable');
+
+    function populateSelects() {
+      WORLD_CITIES_DATA.forEach(c => {
+        const opt1 = document.createElement('option');
+        opt1.value = c.id;
+        opt1.textContent = `${c.name}, ${c.country} (UTC${c.utc})`;
+        if (c.id === 'mumbai') opt1.selected = true;
+        fromSelect.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = c.id;
+        opt2.textContent = `${c.name}, ${c.country} (UTC${c.utc})`;
+        if (c.id === 'newyork') opt2.selected = true;
+        toSelect.appendChild(opt2);
+      });
+    }
+
+    function parseUtcOffset(utcStr) {
+      const match = utcStr.match(/([+-])(\d+):?(\d+)?/);
+      if (!match) return 0;
+      const sign = match[1] === '-' ? -1 : 1;
+      const hours = parseInt(match[2], 10);
+      const minutes = match[3] ? parseInt(match[3], 10) : 0;
+      return sign * (hours + minutes / 60);
+    }
+
+    function calculateDiff() {
+      const city1 = WORLD_CITIES_DATA.find(c => c.id === fromSelect.value);
+      const city2 = WORLD_CITIES_DATA.find(c => c.id === toSelect.value);
+      if (!city1 || !city2) return;
+
+      const now = new Date();
+      fromPreview.textContent = new Intl.DateTimeFormat('en-US', {
+        timeZone: city1.timezone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: !is24HourFormat
+      }).format(now);
+
+      toPreview.textContent = new Intl.DateTimeFormat('en-US', {
+        timeZone: city2.timezone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: !is24HourFormat
+      }).format(now);
+
+      originUtc.textContent = `UTC${city1.utc}`;
+      targetUtc.textContent = `UTC${city2.utc}`;
+
+      const offset1 = parseUtcOffset(city1.utc);
+      const offset2 = parseUtcOffset(city2.utc);
+      const diff = offset2 - offset1;
+
+      const absDiff = Math.abs(diff);
+      const diffHours = Math.floor(absDiff);
+      const diffMins = Math.round((absDiff - diffHours) * 60);
+
+      const timeDiffPhrase = `${diffHours} hour${diffHours === 1 ? '' : 's'}${diffMins > 0 ? ` ${diffMins} minutes` : ''}`;
+
+      if (diff === 0) {
+        diffText.textContent = `${city2.name} is in the EXACT same time zone as ${city1.name}`;
+        dateShiftStatus.textContent = "Same Day";
+      } else if (diff > 0) {
+        diffText.textContent = `${city2.name} is ${timeDiffPhrase} AHEAD of ${city1.name}`;
+        dateShiftStatus.textContent = diff >= 12 ? "Ahead (+1 Day Possible)" : "Same Day / Next Day";
+      } else {
+        diffText.textContent = `${city2.name} is ${timeDiffPhrase} BEHIND ${city1.name}`;
+        dateShiftStatus.textContent = absDiff >= 12 ? "Behind (-1 Day Possible)" : "Same Day / Previous Day";
+      }
+
+      renderTimeline(city1, city2);
+    }
+
+    function renderTimeline(city1, city2) {
+      if (!timelineTable) return;
+      let html = '<thead><tr style="background:#f1f5f9;"><th style="padding:8px 12px; text-align:left;">Location</th>';
+      for (let h = 0; h < 24; h++) {
+        html += `<th style="padding:6px 4px; font-weight:600;">${h}:00</th>`;
+      }
+      html += '</tr></thead><tbody>';
+
+      // Row 1: City 1
+      html += `<tr><td style="padding:10px 12px; text-align:left; font-weight:700; color:#1e293b;">${city1.name}</td>`;
+      for (let h = 0; h < 24; h++) {
+        const isWork = h >= 9 && h <= 18;
+        const bg = isWork ? '#dcfce7' : (h >= 7 && h < 23 ? '#fef3c7' : '#f1f5f9');
+        const color = isWork ? '#166534' : '#64748b';
+        html += `<td style="padding:6px 2px; background:${bg}; color:${color}; font-weight:600; border:1px solid #e2e8f0;">${h}</td>`;
+      }
+      html += '</tr>';
+
+      // Row 2: City 2
+      html += `<tr><td style="padding:10px 12px; text-align:left; font-weight:700; color:#1e293b;">${city2.name}</td>`;
+      const off1 = parseUtcOffset(city1.utc);
+      const off2 = parseUtcOffset(city2.utc);
+      const diff = Math.round(off2 - off1);
+
+      let sharedWorkCount = 0;
+      for (let h = 0; h < 24; h++) {
+        const targetH = (h + diff + 24) % 24;
+        const isCity1Work = h >= 9 && h <= 18;
+        const isCity2Work = targetH >= 9 && targetH <= 18;
+        const isShared = isCity1Work && isCity2Work;
+        if (isShared) sharedWorkCount++;
+
+        const bg = isShared ? '#86efac' : (isCity2Work ? '#dcfce7' : (targetH >= 7 && targetH < 23 ? '#fef3c7' : '#f1f5f9'));
+        const color = isShared ? '#14532d' : (isCity2Work ? '#166534' : '#64748b');
+        html += `<td style="padding:6px 2px; background:${bg}; color:${color}; font-weight:${isShared ? '800' : '600'}; border:1px solid #e2e8f0;">${targetH}</td>`;
+      }
+      html += '</tr></tbody>';
+      timelineTable.innerHTML = html;
+      overlapHours.textContent = `${sharedWorkCount} Hours Overlap`;
+    }
+
+    populateSelects();
+    calculateDiff();
+    setInterval(calculateDiff, 1000);
+
+    fromSelect.addEventListener('change', calculateDiff);
+    toSelect.addEventListener('change', calculateDiff);
+    swapBtn.addEventListener('click', () => {
+      const temp = fromSelect.value;
+      fromSelect.value = toSelect.value;
+      toSelect.value = temp;
+      calculateDiff();
+    });
+
+    const formatBtn = document.getElementById('themeToggleBtn');
+    const formatLabel = document.getElementById('formatLabel');
+    if (formatBtn) {
+      formatBtn.addEventListener('click', () => {
+        is24HourFormat = !is24HourFormat;
+        formatLabel.textContent = is24HourFormat ? '24H' : '12H';
+        calculateDiff();
+      });
+    }
+
+    document.querySelectorAll('.faq-question').forEach(item => {
+      item.addEventListener('click', () => {
+        const answer = item.nextElementSibling;
+        const icon = item.querySelector('i');
+        const isOpen = answer.style.display === 'block';
+        answer.style.display = isOpen ? 'none' : 'block';
+        if (icon) {
+          icon.className = isOpen ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-up';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

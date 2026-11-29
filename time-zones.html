@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Zones Map &amp; UTC Offsets Directory — Global Standard Time | GetTimeAndDate</title>
+  <meta name="description" content="Explore world timezones, UTC and GMT offsets, daylight saving time rules, and abbreviations (EST, PST, GMT, CET, IST, JST) with 0ms latency.">
+  <meta name="keywords" content="time zones map, UTC offsets, GMT converter, world time zones, time zone abbreviations, standard time">
+  <link rel="canonical" href="https://gettimeanddate.com/time-zones.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Google tag (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FRNKQMMTG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6FRNKQMMTG');
+  </script>
+
+  <link rel="stylesheet" href="style.css?v=2.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ── Map Container ── */
+    .tz-map-wrapper {
+      position: relative;
+      width: 100%;
+      background: #e8f0fe;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #c7d2fe;
+      box-shadow: 0 4px 24px rgba(37,99,235,0.08);
+      margin-bottom: 1.5rem;
+    }
+    .tz-map-wrapper img {
+      width: 100%;
+      display: block;
+      user-select: none;
+      pointer-events: none;
+    }
+    #mapRedDotsLayer {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+    .map-red-dot-wrap {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .map-city-red-dot {
+      width: 8px;
+      height: 8px;
+      background: #ef4444;
+      border-radius: 50%;
+      border: 1.5px solid #fff;
+      box-shadow: 0 0 0 1px rgba(239,68,68,0.4);
+      transition: all 0.15s ease;
+    }
+    .map-red-dot-wrap:hover .map-city-red-dot,
+    .map-city-red-dot.active-dot {
+      background: #2563eb;
+      border-color: #fff;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.35);
+      transform: scale(1.5);
+    }
+
+    /* ── City Popup ── */
+    #mapCityCardPopup {
+      display: none;
+      position: absolute;
+      z-index: 20;
+      background: #ffffff;
+      border: 1.5px solid #2563eb;
+      border-radius: 10px;
+      padding: 14px 16px;
+      min-width: 220px;
+      box-shadow: 0 8px 32px rgba(37,99,235,0.18);
+      font-size: 0.9rem;
+    }
+    #mapCityCardPopup h4 {
+      margin: 0 0 4px 0;
+      font-size: 1rem;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .popup-country-tz { color: #64748b; font-size: 0.8rem; margin-bottom: 8px; }
+    .popup-time-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .popup-live-time { font-size: 1.3rem; font-weight: 800; color: #1e293b; font-family: monospace; }
+    .popup-live-date { font-size: 0.78rem; color: #64748b; }
+    .popup-day-pill { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-bottom: 10px; }
+    .popup-details-link { display: inline-block; font-size: 0.8rem; color: #2563eb; text-decoration: none; font-weight: 600; }
+    .popup-details-link:hover { text-decoration: underline; }
+    #closePopupBtn { position: absolute; top: 8px; right: 10px; background: none; border: none; cursor: pointer; color: #94a3b8; font-size: 1rem; line-height: 1; padding: 2px 4px; }
+    #closePopupBtn:hover { color: #ef4444; }
+
+    /* ── UTC Offset Legend Strip ── */
+    #tzOffsetLegendStrip {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+    }
+    #tzOffsetLegendStrip::-webkit-scrollbar { height: 4px; }
+    #tzOffsetLegendStrip::-webkit-scrollbar-thumb { background: #c7d2fe; border-radius: 2px; }
+
+    /* ── Search Under Map ── */
+    .map-search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    #mapCitySearchInput {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1.5px solid #c7d2fe;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    #mapCitySearchInput:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+    #mapCitySearchBtn {
+      padding: 10px 18px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    #mapCitySearchBtn:hover { background: #1d4ed8; }
+    #mapSearchResultsDropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 60px;
+      background: #fff;
+      border: 1.5px solid #c7d2fe;
+      border-radius: 0 0 10px 10px;
+      z-index: 50;
+      max-height: 300px;
+      overflow-y: auto;
+      box-shadow: 0 8px 24px rgba(37,99,235,0.1);
+    }
+
+    /* ── UTC Reference Table ── */
+    .tz-ref-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    .tz-ref-table th { background: #f1f5f9; color: #1e293b; font-weight: 700; padding: 10px 14px; text-align: left; border-bottom: 2px solid #e2e8f0; }
+    .tz-ref-table td { padding: 10px 14px; border-bottom: 1px solid #f1f5f9; color: #334155; font-size: 0.88rem; }
+    .tz-ref-table tr:hover td { background: #f8fafc; }
+    .tz-badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       HEADER / NAV
+  ══════════════════════════════════════════ -->
+  <header class="header">
+    <div class="top-nav-wrap">
+      <div class="container top-nav">
+        <div class="logo-area">
+          <a href="index.html" class="custom-brand-logo" aria-label="GetTimeAndDate Homepage">
+            <div class="brand-logo-icon">
+              <svg viewBox="0 0 48 48" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gtdBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="50%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="gtdAccentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="24" r="21" stroke="url(#gtdBrandGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="115 15"/>
+  <circle cx="24" cy="24" r="16.5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="24" cy="11.5" r="1.8" fill="#2563eb"/>
+  <circle cx="36.5" cy="24" r="1.8" fill="#0284c7"/>
+  <circle cx="24" cy="36.5" r="1.8" fill="#06b6d4"/>
+  <circle cx="11.5" cy="24" r="1.8" fill="#2563eb"/>
+  <line x1="24" y1="24" x2="17" y2="17" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="24" y1="24" x2="31" y2="17" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="21.5" y1="27" x2="28" y2="19" stroke="url(#gtdAccentGrad)" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="24" cy="24" r="3.2" fill="#1e293b"/>
+  <circle cx="24" cy="24" r="1.2" fill="#ffffff"/>
+  <circle cx="39" cy="9" r="3.5" fill="url(#gtdAccentGrad)"/>
+  <path d="M39 7.2V10.8M37.2 9H40.8" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round"/>
+</svg>
+            </div>
+            <div class="brand-title-wrap">
+              <div class="brand-main-title">GetTime<span class="brand-accent">And</span>Date</div>
+              <div class="brand-subtitle">World Precision Time &amp; Global Clocks</div>
+            </div>
+          </a>
+        </div>
+        <div class="banner-area"></div>
+      </div>
+    </div>
+    <nav class="main-nav-bar">
+      <div class="container nav-content">
+        <ul class="nav-links">
+          <li class="nav-item-home"><a href="index.html"><i class="fa-regular fa-clock"></i> Home</a></li>
+          <li class="nav-item-world-clock"><a href="world-clock.html"><i class="fa-solid fa-earth-americas"></i> World Clock</a></li>
+          <li class="nav-item-converter"><a href="timezone-converter.html"><i class="fa-solid fa-repeat"></i> Time Zone Converter</a></li>
+          <li class="nav-item-timezones active"><a href="time-zones.html"><i class="fa-regular fa-compass"></i> Time Zones Map</a></li>
+          <li class="nav-item-difference"><a href="time-difference.html"><i class="fa-solid fa-calculator"></i> Time Difference</a></li>
+          <li class="nav-item-calculator"><a href="date-calculator.html"><i class="fa-solid fa-calendar-check"></i> Date Calculator</a></li>
+          <li class="nav-item-stopwatch"><a href="stopwatch.html"><i class="fa-solid fa-stopwatch"></i> Stopwatch &amp; Timer</a></li>
+          <li class="nav-item-calendar"><a href="calendar.html"><i class="fa-regular fa-calendar-days"></i> Online Calendar</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ══════════════════════════════════════════
+       PAGE LAYOUT
+  ══════════════════════════════════════════ -->
+  <div class="page-layout-wrapper">
+    <main class="main-content-area">
+
+      <!-- Hero -->
+      <section class="tool-hero">
+        <span class="tool-hero-badge"><i class="fa-regular fa-compass"></i> Interactive UTC Offset Map</span>
+        <h1>World Time Zones Map &amp; UTC Offset Directory</h1>
+        <p>
+          Explore every global timezone, UTC/GMT offset, and time zone abbreviation — click any city dot on the map for live local time, or use the legend strip to filter by offset band.
+        </p>
+      </section>
+
+      <!-- Tool Workspace -->
+      <div class="tool-workspace-card">
+
+        <!-- Search Row -->
+        <div class="map-search-row">
+          <input type="text" id="mapCitySearchInput" placeholder="Search city or country (e.g. Tokyo, Brazil, IST)…" autocomplete="off">
+          <button id="mapCitySearchBtn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+          <div id="mapSearchResultsDropdown"></div>
+        </div>
+
+        <!-- UTC Offset Color Legend Strip -->
+        <div id="tzOffsetLegendStrip" title="Click an offset to highlight matching cities"></div>
+
+        <!-- World Map + Interactive Dots -->
+        <div class="tz-map-wrapper">
+          <svg id="tzWorldMapSvg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:linear-gradient(180deg,#e0f2fe 0%,#bae6fd 100%);">
+            <g id="mapMeridians"></g>
+            <g id="mapGraticule"></g>
+            <g id="mapCountries"></g>
+            <text x="500" y="490" text-anchor="middle" fill="#64748b" font-size="10.5" font-family="Arial, sans-serif">© GetTimeAndDate — Interactive World Time Zone Map</text>
+          </svg>
+
+          <!-- Red Dots Layer -->
+          <div id="mapRedDotsLayer"></div>
+
+          <!-- City Popup Card -->
+          <div id="mapCityCardPopup">
+            <button id="closePopupBtn" title="Close">&times;</button>
+            <h4 id="popupCityName">City Name</h4>
+            <div class="popup-country-tz" id="popupCountryTz">Country • UTC +00:00</div>
+            <div class="popup-time-row">
+              <span class="popup-live-time" id="popupLiveTime">--:--:--</span>
+            </div>
+            <div class="popup-live-date" id="popupLiveDate">Loading…</div>
+            <div style="margin: 8px 0;">
+              <span class="popup-day-pill" id="popupDayNightPill">☀️ DAYLIGHT</span>
+            </div>
+            <a class="popup-details-link" id="popupDetailsLink" href="#">
+              <i class="fa-solid fa-arrow-right"></i> Full City Details
+            </a>
+          </div>
+        </div>
+
+        <!-- UTC Offset Reference Table -->
+        <h3 style="margin:1.5rem 0 0.75rem; font-size:1.1rem; color:#1e293b;">
+          <i class="fa-solid fa-table-list"></i> UTC Offset Quick Reference
+        </h3>
+        <div style="overflow-x:auto;">
+          <table class="tz-ref-table">
+            <thead>
+              <tr>
+                <th>UTC Offset</th>
+                <th>Abbreviation</th>
+                <th>Region / Example Cities</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="tz-badge" style="background:#e0e7ff;color:#3730a3">UTC−12:00</span></td><td>IDLW</td><td>Baker Island, Howland Island</td><td>International Date Line West</td></tr>
+              <tr><td><span class="tz-badge" style="background:#e0e7ff;color:#3730a3">UTC−11:00</span></td><td>NUT / SST</td><td>American Samoa, Niue</td><td>Samoa Standard Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#dbeafe;color:#1d4ed8">UTC−10:00</span></td><td>HST</td><td>Honolulu, Hawaii</td><td>Hawaii Standard Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#dbeafe;color:#1d4ed8">UTC−09:00</span></td><td>AKST</td><td>Anchorage, Alaska</td><td>Alaska Standard Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#dbeafe;color:#1d4ed8">UTC−08:00</span></td><td>PST</td><td>Los Angeles, Vancouver, Seattle</td><td>Pacific Standard Time (PDT in summer)</td></tr>
+              <tr><td><span class="tz-badge" style="background:#d1fae5;color:#065f46">UTC−07:00</span></td><td>MST</td><td>Denver, Phoenix, Calgary</td><td>Mountain Standard Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#d1fae5;color:#065f46">UTC−06:00</span></td><td>CST</td><td>Chicago, Mexico City, Houston</td><td>Central Standard Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#d1fae5;color:#065f46">UTC−05:00</span></td><td>EST</td><td>New York, Toronto, Miami</td><td>Eastern Standard Time (EDT in summer)</td></tr>
+              <tr><td><span class="tz-badge" style="background:#fef3c7;color:#92400e">UTC−04:00</span></td><td>AST</td><td>Halifax, Puerto Rico, Caracas</td><td>Atlantic Standard Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#fef3c7;color:#92400e">UTC−03:00</span></td><td>BRT</td><td>São Paulo, Buenos Aires, Montevideo</td><td>Brasilia Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#fef3c7;color:#92400e">UTC−02:00</span></td><td>GST</td><td>South Georgia Island</td><td>South Georgia Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#fef3c7;color:#92400e">UTC−01:00</span></td><td>AZOT</td><td>Azores, Cape Verde</td><td>Azores Standard Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#c7d2fe;color:#3730a3">UTC±00:00</span></td><td>UTC / GMT</td><td>London (winter), Reykjavik, Dakar</td><td>Coordinated Universal Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#ede9fe;color:#5b21b6">UTC+01:00</span></td><td>CET</td><td>Paris, Berlin, Rome, Madrid</td><td>Central European Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#ede9fe;color:#5b21b6">UTC+02:00</span></td><td>EET</td><td>Cairo, Athens, Helsinki, Kyiv</td><td>Eastern European Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#fce7f3;color:#9d174d">UTC+03:00</span></td><td>MSK / AST</td><td>Moscow, Istanbul, Riyadh, Nairobi</td><td>Moscow Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#fce7f3;color:#9d174d">UTC+03:30</span></td><td>IRST</td><td>Tehran</td><td>Iran Standard Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#fce7f3;color:#9d174d">UTC+04:00</span></td><td>GST</td><td>Dubai, Abu Dhabi, Baku, Tbilisi</td><td>Gulf Standard Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#fce7f3;color:#9d174d">UTC+04:30</span></td><td>AFT</td><td>Kabul</td><td>Afghanistan Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#fecdd3;color:#9f1239">UTC+05:00</span></td><td>PKT</td><td>Karachi, Islamabad, Tashkent</td><td>Pakistan Standard Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#fecdd3;color:#9f1239">UTC+05:30</span></td><td>IST</td><td>Mumbai, Delhi, Kolkata, Bengaluru</td><td>India Standard Time (no DST)</td></tr>
+              <tr><td><span class="tz-badge" style="background:#fecdd3;color:#9f1239">UTC+05:45</span></td><td>NPT</td><td>Kathmandu</td><td>Nepal Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#fed7aa;color:#9a3412">UTC+06:00</span></td><td>BST</td><td>Dhaka, Almaty</td><td>Bangladesh Standard Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#fed7aa;color:#9a3412">UTC+06:30</span></td><td>MMT</td><td>Yangon (Rangoon)</td><td>Myanmar Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#fed7aa;color:#9a3412">UTC+07:00</span></td><td>ICT</td><td>Bangkok, Jakarta, Ho Chi Minh City</td><td>Indochina Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#bbf7d0;color:#166534">UTC+08:00</span></td><td>CST</td><td>Beijing, Singapore, Perth, Manila</td><td>China Standard Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#bbf7d0;color:#166534">UTC+09:00</span></td><td>JST</td><td>Tokyo, Seoul, Pyongyang</td><td>Japan Standard Time (no DST)</td></tr>
+              <tr><td><span class="tz-badge" style="background:#bbf7d0;color:#166534">UTC+09:30</span></td><td>ACST</td><td>Adelaide, Darwin</td><td>Australian Central Standard Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#a7f3d0;color:#065f46">UTC+10:00</span></td><td>AEST</td><td>Sydney, Melbourne, Brisbane</td><td>Australian Eastern Standard Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#a7f3d0;color:#065f46">UTC+11:00</span></td><td>SBT</td><td>Honiara, Noumea</td><td>Solomon Islands Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#a7f3d0;color:#065f46">UTC+12:00</span></td><td>NZST</td><td>Auckland, Fiji, Wellington</td><td>New Zealand Standard Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#fde68a;color:#854d0e">UTC+13:00</span></td><td>NZDT</td><td>Samoa (summer), Tonga</td><td>New Zealand Daylight Time</td></tr>
+              <tr><td><span class="tz-badge" style="background:#fde68a;color:#854d0e">UTC+14:00</span></td><td>LINT</td><td>Kiritimati (Christmas Island)</td><td>Line Islands Time — world's latest TZ</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SEO Article -->
+      <article class="seo-article-card">
+        <h2><i class="fa-solid fa-book-open"></i> Understanding World Time Zones &amp; UTC Offsets</h2>
+        <p>
+          The world is divided into 24 primary time zones, each approximately 15° of longitude wide, anchored to <strong>Coordinated Universal Time (UTC)</strong>. UTC replaced Greenwich Mean Time (GMT) as the global civil time standard in 1972 and is maintained by an ensemble of ultra-precise atomic clocks.
+        </p>
+        <h3>What Is a UTC Offset?</h3>
+        <p>
+          A UTC offset expresses how many hours (and sometimes minutes) a timezone is ahead of or behind UTC. For example, India Standard Time (IST) is <strong>UTC+05:30</strong>, meaning India's clocks run 5 hours and 30 minutes ahead of Coordinated Universal Time.
+        </p>
+        <h3>Daylight Saving Time (DST)</h3>
+        <p>
+          Over 70 countries advance their clocks by 1 hour during summer months to maximize daylight. This shifts their UTC offset temporarily — New York moves from UTC−05:00 (EST) to UTC−04:00 (EDT) each spring. Countries near the equator, including India, Singapore, Japan, and most of Africa, do not observe DST.
+        </p>
+        <h3>Half-Hour &amp; Quarter-Hour Offsets</h3>
+        <p>
+          While most timezones are whole-hour offsets, several regions use unusual increments. India (UTC+05:30), Nepal (UTC+05:45), Iran (UTC+03:30), and parts of Australia (UTC+09:30) use half or quarter-hour offsets for geographic or political reasons.
+        </p>
+        <h2 style="margin-top:2.5rem;"><i class="fa-solid fa-circle-question"></i> FAQs — World Time Zones</h2>
+        <div class="faq-accordion-box">
+          <div class="faq-item">
+            <div class="faq-question">How many time zones exist in the world? <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">
+              There are 24 standard time zones (one per hour of the day) plus several sub-zones using half-hour or quarter-hour offsets. In total, there are approximately 38–40 distinct UTC offsets currently in use worldwide.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">What is the difference between UTC and GMT? <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">
+              GMT (Greenwich Mean Time) is a timezone based on the Earth's rotation from Greenwich, UK. UTC is an atomic time standard that never changes with the seasons. For everyday use they share the same clock reading (UTC±0), but scientifically UTC is the more accurate reference.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Which country spans the most time zones? <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">
+              France, including its overseas territories, spans 12 time zones (from UTC−10 in French Polynesia to UTC+12 in Wallis and Futuna). Russia spans 11 time zones within its contiguous territory.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Why does China use only one time zone? <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">
+              China officially uses a single timezone — China Standard Time (CST, UTC+08:00) — for national unity and simplified rail and communication logistics, despite spanning a geographic range that could accommodate five natural timezones.
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </main>
+  </div><!-- end page-layout-wrapper -->
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer class="footer" style="background:#0f172a; color:#cbd5e1; padding:3rem 0 1.5rem 0; margin-top:3rem;">
+    <div class="container footer-content" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:2rem;">
+      <div class="footer-col">
+        <div style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.75rem;">GetTime<span style="color:#38bdf8;">AndDate</span></div>
+        <p style="font-size:0.9rem; line-height:1.6; color:#94a3b8;">
+          Free, high-precision international world clock, timezone converter, and calendar suite running 100% client-side with zero tracking and zero latency.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4 style="color:#ffffff; margin-bottom:1rem; font-size:1rem;">Core Tools</h4>
+        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.5rem;">
+          <li><a href="world-clock.html" style="color:#94a3b8;">World Clock</a></li>
+          <li><a href="time-zones.html" style="color:#94a3b8;">Time Zone Map</a></li>
+          <li><a href="time-difference.html" style="color:#94a3b8;">Time Difference Calculator</a></li>
+          <li><a href="date-calculator.html" style="color:#94a3b8;">Date Calculator</a></li>
+          <li><a href="calendar.html" style="color:#94a3b8;">Monthly Calendars</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 style="color:#ffffff; margin-bottom:1rem; font-size:1rem;">Major City Times</h4>
+        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.5rem;">
+          <li><a href="world-clock.html" style="color:#94a3b8;">New York (EST/EDT)</a></li>
+          <li><a href="world-clock.html" style="color:#94a3b8;">London (GMT/BST)</a></li>
+          <li><a href="world-clock.html" style="color:#94a3b8;">Tokyo (JST)</a></li>
+          <li><a href="world-clock.html" style="color:#94a3b8;">Dubai (GST)</a></li>
+          <li><a href="world-clock.html" style="color:#94a3b8;">Sydney (AEST)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 style="color:#ffffff; margin-bottom:1rem; font-size:1rem;">Legal &amp; Trust</h4>
+        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.5rem;">
+          <li><a href="about.html" style="color:#94a3b8;">About Us</a></li>
+          <li><a href="privacy.html" style="color:#94a3b8;">Privacy Policy</a></li>
+          <li><a href="terms.html" style="color:#94a3b8;">Terms of Service</a></li>
+          <li><a href="contact.html" style="color:#94a3b8;">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" style="border-top:none; margin-top:2.5rem; padding-top:1.5rem; text-align:center; font-size:0.85rem; color:#64748b;">
+      <p style="margin:0; line-height:1.6;">&copy; <span id="currentYear">2026</span> <strong>GetTimeAndDate</strong>. All rights reserved. Website UI, Layout &amp; Algorithms Protected by Copyright. <span style="color:#38bdf8; font-weight:600; margin-left:8px;">Instant Speed &bull; 100% Private &amp; Secure Client-Side Engine</span></p>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════
+       SCRIPTS — loaded AFTER DOM is ready
+  ══════════════════════════════════════════ -->
+  <script src="cities-data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+  <script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // ── DOM References ──
+    const redDotsLayer    = document.getElementById('mapRedDotsLayer');
+    const popup           = document.getElementById('mapCityCardPopup');
+    const popupCityName   = document.getElementById('popupCityName');
+    const popupCountryTz  = document.getElementById('popupCountryTz');
+    const popupLiveTime   = document.getElementById('popupLiveTime');
+    const popupLiveDate   = document.getElementById('popupLiveDate');
+    const popupDayNightPill = document.getElementById('popupDayNightPill');
+    const popupDetailsLink  = document.getElementById('popupDetailsLink');
+    const closePopupBtn   = document.getElementById('closePopupBtn');
+    const searchInput     = document.getElementById('mapCitySearchInput');
+    const searchBtn       = document.getElementById('mapCitySearchBtn');
+    const searchDropdown  = document.getElementById('mapSearchResultsDropdown');
+    const legendStrip     = document.getElementById('tzOffsetLegendStrip');
+
+    let activeCity = null;
+
+    // ── Project lat/lon → exact equirectangular percentage position on 1000x500 SVG ──
+    function project(lat, lon) {
+      const x = ((lon + 180) / 360) * 100;
+      const y = ((90 - lat) / 180) * 100;
+      return {
+        x: Math.max(1, Math.min(99, x)),
+        y: Math.max(2, Math.min(98, y))
+      };
+    }
+
+    // ── Render accurate world map using D3 + TopoJSON (equirectangular) ──
+    function renderWorldMapVector() {
+      const svgEl = document.getElementById('tzWorldMapSvg');
+      if (!svgEl || typeof d3 === 'undefined' || typeof topojson === 'undefined') return;
+
+      const svg = d3.select('#tzWorldMapSvg');
+      const projection = d3.geoEquirectangular()
+        .scale(1000 / (2 * Math.PI))
+        .translate([500, 250]);
+      const path = d3.geoPath(projection);
+
+      // Timezone meridians every 15 degrees
+      const meridiansG = svg.select('#mapMeridians');
+      for (let lon = -165; lon <= 165; lon += 15) {
+        const xPos = ((lon + 180) / 360) * 1000;
+        meridiansG.append('line')
+          .attr('x1', xPos).attr('y1', 0)
+          .attr('x2', xPos).attr('y2', 500)
+          .attr('stroke', lon === 0 ? 'rgba(37,99,235,0.35)' : 'rgba(148,163,184,0.28)')
+          .attr('stroke-width', lon === 0 ? 1.2 : 0.7)
+          .attr('stroke-dasharray', lon === 0 ? 'none' : '3,3');
+      }
+
+      // Equator line
+      meridiansG.append('line')
+        .attr('x1', 0).attr('y1', 250)
+        .attr('x2', 1000).attr('y2', 250)
+        .attr('stroke', 'rgba(37,99,235,0.22)')
+        .attr('stroke-width', 0.8);
+
+      // Timezone band colors matching the offset strip (-12 to +12)
+      const bandColors = [
+        "#fca5a5","#fdba74","#fed7aa","#fef08a","#d9f99d","#bbf7d0",
+        "#a7f3d0","#99f6e4","#a5f3fc","#bae6fd","#bfdbfe","#c7d2fe",
+        "#ddd6fe","#e9d5ff","#f5d0fe","#fbcfe8","#fecdd3","#fed7aa",
+        "#fef08a","#bbf7d0","#99f6e4","#bae6fd","#c7d2fe","#e9d5ff"
+      ];
+
+      function getCountryColor(feature) {
+        try {
+          const centroid = d3.geoCentroid(feature);
+          const lon = isNaN(centroid[0]) ? 0 : centroid[0];
+          const idx = Math.max(0, Math.min(23, Math.floor((lon + 180) / 15)));
+          return bandColors[idx];
+        } catch (e) {
+          return "#cbd5e1";
+        }
+      }
+
+      fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+        .then(res => res.json())
+        .then(world => {
+          const countries = topojson.feature(world, world.objects.countries).features
+            .filter(d => d.id !== '010');
+
+          svg.select('#mapCountries')
+            .selectAll('path')
+            .data(countries)
+            .join('path')
+            .attr('d', path)
+            .attr('fill', d => getCountryColor(d))
+            .attr('stroke', '#475569')
+            .attr('stroke-width', 0.6)
+            .attr('stroke-opacity', 0.55)
+            .style('cursor', 'pointer')
+            .style('transition', 'filter 0.15s ease')
+            .on('mouseenter', function() {
+              d3.select(this).attr('filter', 'brightness(0.9)').attr('stroke-width', 1.1);
+            })
+            .on('mouseleave', function() {
+              d3.select(this).attr('filter', null).attr('stroke-width', 0.6);
+            });
+        })
+        .catch(() => {});
+    }
+
+    // ── 1. Render all cities as interactive red dots ──
+    function renderRedDots() {
+      if (!redDotsLayer) return;
+      redDotsLayer.innerHTML = '';
+      const cities = (typeof WORLD_CITIES_DATA !== 'undefined') ? WORLD_CITIES_DATA : [];
+      cities.forEach(c => {
+        if (typeof c.lat !== 'number' || typeof c.lon !== 'number') return;
+        const pos = project(c.lat, c.lon);
+
+        const dotWrap = document.createElement('div');
+        dotWrap.className = 'map-red-dot-wrap';
+        dotWrap.style.left = pos.x + '%';
+        dotWrap.style.top  = pos.y + '%';
+        dotWrap.setAttribute('data-city-id', c.id);
+        dotWrap.title = `${c.name}, ${c.country} (${c.utc})`;
+        dotWrap.innerHTML = '<div class="map-city-red-dot"></div>';
+
+        dotWrap.addEventListener('click', e => { e.stopPropagation(); openCityPopup(c, pos, true); });
+        dotWrap.addEventListener('mouseenter', () => { if (!activeCity || activeCity.id !== c.id) openCityPopup(c, pos, false); });
+        redDotsLayer.appendChild(dotWrap);
+      });
+    }
+
+    // ── 2. City popup ──
+    function openCityPopup(city, pos, lock = true) {
+      activeCity = city;
+      popupCityName.textContent = city.name;
+      popupCountryTz.textContent = `${city.country} • UTC ${city.utc}`;
+      popupDetailsLink.href = `city-${city.id}.html`;
+      updatePopupTime();
+
+      let leftPx = pos.x;
+      let topPx  = pos.y;
+      if (leftPx > 70) leftPx -= 28;
+      if (topPx  > 65) topPx  -= 25;
+
+      popup.style.left    = `${leftPx}%`;
+      popup.style.top     = `${topPx}%`;
+      popup.style.display = 'block';
+
+      document.querySelectorAll('.map-city-red-dot').forEach(d => d.classList.remove('active-dot'));
+      const activeDot = document.querySelector(`.map-red-dot-wrap[data-city-id="${city.id}"] .map-city-red-dot`);
+      if (activeDot) activeDot.classList.add('active-dot');
+    }
+
+    function updatePopupTime() {
+      if (!activeCity || popup.style.display === 'none') return;
+      const now = new Date();
+      try {
+        const timeStr = new Intl.DateTimeFormat('en-US', {
+          timeZone: activeCity.timezone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+        }).format(now);
+        const dateStr = new Intl.DateTimeFormat('en-US', {
+          timeZone: activeCity.timezone, weekday: 'long', day: 'numeric', month: 'short', year: 'numeric'
+        }).format(now);
+        const hour = parseInt(new Intl.DateTimeFormat('en-US', {
+          timeZone: activeCity.timezone, hour: 'numeric', hour12: false
+        }).format(now), 10);
+        const isDay = hour >= 6 && hour < 18;
+
+        popupLiveTime.textContent = timeStr;
+        popupLiveDate.textContent = dateStr;
+        popupDayNightPill.textContent = isDay ? '☀️ DAYLIGHT' : '🌙 NIGHT';
+        popupDayNightPill.style.background = isDay ? '#fef3c7' : '#e0e7ff';
+        popupDayNightPill.style.color      = isDay ? '#b45309' : '#4338ca';
+      } catch(e) {}
+    }
+
+    if (closePopupBtn) {
+      closePopupBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        popup.style.display = 'none';
+        document.querySelectorAll('.map-city-red-dot').forEach(d => d.classList.remove('active-dot'));
+      });
+    }
+
+    document.addEventListener('click', e => {
+      if (popup && !popup.contains(e.target)) {
+        popup.style.display = 'none';
+      }
+    });
+
+    // ── 3. Colored UTC offset legend strip ──
+    function renderOffsetScaleBar() {
+      if (!legendStrip) return;
+      const offsets = [
+        { label:"-12", bg:"#fca5a5", color:"#991b1b" }, { label:"-11", bg:"#fca5a5", color:"#991b1b" },
+        { label:"-10", bg:"#fdba74", color:"#9a3412" }, { label:"-9",  bg:"#fed7aa", color:"#9a3412" },
+        { label:"-8",  bg:"#fef08a", color:"#854d0e" }, { label:"-7",  bg:"#d9f99d", color:"#3f6212" },
+        { label:"-6",  bg:"#bbf7d0", color:"#166534" }, { label:"-5",  bg:"#a7f3d0", color:"#065f46" },
+        { label:"-4",  bg:"#99f6e4", color:"#115e59" }, { label:"-3",  bg:"#a5f3fc", color:"#155e75" },
+        { label:"-2",  bg:"#bae6fd", color:"#075985" }, { label:"-1",  bg:"#bfdbfe", color:"#1e40af" },
+        { label:"UTC", bg:"#c7d2fe", color:"#3730a3" },
+        { label:"+1",  bg:"#ddd6fe", color:"#5b21b6" }, { label:"+2",  bg:"#e9d5ff", color:"#6b21a8" },
+        { label:"+3",  bg:"#f5d0fe", color:"#86198f" }, { label:"+4",  bg:"#fbcfe8", color:"#9d174d" },
+        { label:"+5",  bg:"#fecdd3", color:"#9f1239" }, { label:"+6",  bg:"#fed7aa", color:"#9a3412" },
+        { label:"+7",  bg:"#fef08a", color:"#854d0e" }, { label:"+8",  bg:"#bbf7d0", color:"#166534" },
+        { label:"+9",  bg:"#99f6e4", color:"#115e59" }, { label:"+10", bg:"#bae6fd", color:"#075985" },
+        { label:"+11", bg:"#c7d2fe", color:"#3730a3" }, { label:"+12", bg:"#e9d5ff", color:"#6b21a8" },
+        { label:"+13", bg:"#fde047", color:"#854d0e" }, { label:"+14", bg:"#fef08a", color:"#854d0e" }
+      ];
+      legendStrip.innerHTML = '';
+      offsets.forEach(o => {
+        const div = document.createElement('div');
+        div.style.flex       = '1';
+        div.style.padding    = '8px 2px';
+        div.style.background = o.bg;
+        div.style.color      = o.color;
+        div.style.borderRight = '1px solid rgba(255,255,255,0.4)';
+        div.style.cursor     = 'pointer';
+        div.style.transition = 'all 0.15s ease';
+        div.style.textAlign  = 'center';
+        div.style.fontSize   = '0.7rem';
+        div.style.fontWeight = '700';
+        div.textContent      = o.label;
+        div.title            = `Filter cities in UTC ${o.label}`;
+        div.addEventListener('mouseenter', () => { div.style.filter = 'brightness(1.15)'; div.style.transform = 'scaleY(1.15)'; });
+        div.addEventListener('mouseleave', () => { div.style.filter = 'none'; div.style.transform = 'none'; });
+        div.addEventListener('click', () => filterCitiesByOffset(o.label));
+        legendStrip.appendChild(div);
+      });
+    }
+
+    function filterCitiesByOffset(offsetStr) {
+      const cities = (typeof WORLD_CITIES_DATA !== 'undefined') ? WORLD_CITIES_DATA : [];
+      const norm = offsetStr.replace('UTC', '').replace('+', '');
+      const matched = cities.find(c => {
+        const cUtc = c.utc.replace('+', '').split(':')[0];
+        return cUtc === norm || (offsetStr === 'UTC' && (c.utc === '+00:00' || c.utc === '+00' || c.utc === '0'));
+      });
+      if (matched) {
+        const pos = project(matched.lat, matched.lon);
+        openCityPopup(matched, pos, true);
+      }
+    }
+
+    // ── 4. City search with 10-suggestion dropdown ──
+    function setupCitySearch() {
+      if (!searchInput || !searchDropdown) return;
+      const cities = (typeof WORLD_CITIES_DATA !== 'undefined') ? WORLD_CITIES_DATA : [];
+
+      function doSearch() {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) { searchDropdown.style.display = 'none'; return; }
+
+        const matches = cities.filter(c =>
+          c.name.toLowerCase().includes(q) ||
+          c.country.toLowerCase().includes(q) ||
+          c.timezone.toLowerCase().includes(q)
+        ).slice(0, 10);
+
+        if (matches.length === 0) {
+          searchDropdown.innerHTML = '<div style="padding:10px 14px; color:#64748b; font-size:0.85rem;">No matching cities found.</div>';
+          searchDropdown.style.display = 'block';
+          return;
+        }
+
+        searchDropdown.innerHTML = '';
+        matches.forEach(c => {
+          const item = document.createElement('div');
+          item.style.cssText = 'padding:9px 14px; cursor:pointer; border-bottom:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center; background:#fff;';
+          item.innerHTML = `
+            <div>
+              <strong style="color:#0f172a; font-size:0.9rem;">${c.name}</strong>, <span style="color:#64748b; font-size:0.8rem;">${c.country}</span>
+            </div>
+            <span style="font-size:0.75rem; font-weight:700; color:#2563eb; background:#eff6ff; padding:2px 6px; border-radius:4px;">${c.utc}</span>
+          `;
+          item.addEventListener('mouseenter', () => item.style.background = '#f8fafc');
+          item.addEventListener('mouseleave', () => item.style.background = '#fff');
+          item.addEventListener('click', () => {
+            searchInput.value = c.name;
+            searchDropdown.style.display = 'none';
+            const pos = project(c.lat, c.lon);
+            openCityPopup(c, pos, true);
+          });
+          searchDropdown.appendChild(item);
+        });
+        searchDropdown.style.display = 'block';
+      }
+
+      searchInput.addEventListener('input', doSearch);
+      searchInput.addEventListener('focus', () => { if (searchInput.value.trim()) doSearch(); });
+
+      if (searchBtn) {
+        searchBtn.addEventListener('click', () => {
+          const q = searchInput.value.trim().toLowerCase();
+          if (!q) return;
+          const match = cities.find(c => c.name.toLowerCase().includes(q));
+          if (match) { const pos = project(match.lat, match.lon); openCityPopup(match, pos, true); }
+        });
+      }
+
+      document.addEventListener('click', e => {
+        if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) {
+          searchDropdown.style.display = 'none';
+        }
+      });
+    }
+
+    // ── FAQ Accordion ──
+    document.querySelectorAll('.faq-question').forEach(item => {
+      item.addEventListener('click', () => {
+        const answer = item.nextElementSibling;
+        const icon   = item.querySelector('i');
+        const isOpen = answer.style.display === 'block';
+        answer.style.display = isOpen ? 'none' : 'block';
+        if (icon) icon.className = isOpen ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-up';
+      });
+    });
+
+    // ── Initialize ──
+    renderWorldMapVector();
+    renderRedDots();
+    renderOffsetScaleBar();
+    setupCitySearch();
+    setInterval(updatePopupTime, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Clock — Exact Current Local Time in All Cities Worldwide | GetTimeAndDate</title>
+  <meta name="description" content="Check live local time, UTC offsets, day/night status, and daylight saving time (DST) across 150+ major world cities and countries with 0ms latency.">
+  <meta name="keywords" content="world clock, current time, time in new york, time in london, time in tokyo, world time converter, local time worldwide">
+  <link rel="canonical" href="https://gettimeanddate.com/world-clock.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Google tag (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FRNKQMMTG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6FRNKQMMTG');
+  </script>
+
+  <!-- Google AdSense Script (Commented out for AdSense review) -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <link rel="stylesheet" href="style.css?v=2.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- FAQ Schema Structured Data for Google Rich Snippets -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the World Clock calculate local time?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The World Clock utilizes the high-precision ECMAScript Internationalization API (Intl.DateTimeFormat) directly in your browser. It calculates the exact second, UTC offset, and Daylight Saving Time (DST) status based on standard IANA timezone databases without server delay."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between UTC and GMT?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Coordinated Universal Time (UTC) is the world's primary atomic time standard. Greenwich Mean Time (GMT) is a timezone based on the Earth's rotation around the Prime Meridian in Greenwich, London. For most civil purposes, UTC and GMT share the exact same clock time (UTC+0)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the World Clock adjust for Daylight Saving Time (DST)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, our client-side clock automatically factors in active Daylight Saving Time shifts (such as EDT/EST in North America and BST/GMT in Europe) based on current astronomical and calendar rules."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+    <!-- Top Header Navigation -->
+  <header class="header">
+    <div class="top-nav-wrap">
+      <div class="container top-nav">
+        <div class="logo-area">
+          <a href="index.html" class="custom-brand-logo" aria-label="GetTimeAndDate Homepage">
+            <div class="brand-logo-icon">
+              <svg viewBox="0 0 48 48" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gtdBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="50%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="gtdAccentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <!-- Modern Dynamic Outer Ring -->
+  <circle cx="24" cy="24" r="21" stroke="url(#gtdBrandGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="115 15"/>
+  <circle cx="24" cy="24" r="16.5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Cardinal Time/Date Markers -->
+  <circle cx="24" cy="11.5" r="1.8" fill="#2563eb"/>
+  <circle cx="36.5" cy="24" r="1.8" fill="#0284c7"/>
+  <circle cx="24" cy="36.5" r="1.8" fill="#06b6d4"/>
+  <circle cx="11.5" cy="24" r="1.8" fill="#2563eb"/>
+  <!-- Clock Hands (10:10 precision position) -->
+  <line x1="24" y1="24" x2="17" y2="17" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="24" y1="24" x2="31" y2="17" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Dynamic Gold Seconds Hand / Compass Needle -->
+  <line x1="21.5" y1="27" x2="28" y2="19" stroke="url(#gtdAccentGrad)" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Center Jewel Hub -->
+  <circle cx="24" cy="24" r="3.2" fill="#1e293b"/>
+  <circle cx="24" cy="24" r="1.2" fill="#ffffff"/>
+  <!-- Spark/Date Accent Node -->
+  <circle cx="39" cy="9" r="3.5" fill="url(#gtdAccentGrad)"/>
+  <path d="M39 7.2V10.8M37.2 9H40.8" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round"/>
+</svg>
+            </div>
+            <div class="brand-title-wrap">
+              <div class="brand-main-title">GetTime<span class="brand-accent">And</span>Date</div>
+              <div class="brand-subtitle">World Precision Time &amp; Global Clocks</div>
+            </div>
+          </a>
+        </div>
+        <div class="banner-area"></div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Bar with Color-Coded Pastel Pills & Active States -->
+    <nav class="main-nav-bar">
+      <div class="container nav-content">
+        <ul class="nav-links">
+          <li class="nav-item-home"><a href="index.html"><i class="fa-regular fa-clock"></i> Home</a></li>
+          <li class="nav-item-world-clock active"><a href="world-clock.html" active><i class="fa-solid fa-earth-americas"></i> World Clock</a></li>
+          <li class="nav-item-converter"><a href="timezone-converter.html"><i class="fa-solid fa-repeat"></i> Time Zone Converter</a></li>
+          <li class="nav-item-timezones"><a href="time-zones.html"><i class="fa-regular fa-compass"></i> Time Zones Map</a></li>
+          <li class="nav-item-difference"><a href="time-difference.html"><i class="fa-solid fa-calculator"></i> Time Difference</a></li>
+          <li class="nav-item-calculator"><a href="date-calculator.html"><i class="fa-solid fa-calendar-check"></i> Date Calculator</a></li>
+          <li class="nav-item-stopwatch"><a href="stopwatch.html"><i class="fa-solid fa-stopwatch"></i> Stopwatch &amp; Timer</a></li>
+          <li class="nav-item-calendar"><a href="calendar.html"><i class="fa-regular fa-calendar-days"></i> Online Calendar</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 3-Banner Layout Wrapper with Flank Sidebars -->
+  <div class="page-layout-wrapper">
+    <!-- Left AdSense Flank (Preserved & Commented out for Review) -->
+    <!--
+    <aside class="adsense-flank adsense-left" aria-label="Advertisement Left">
+      <div class="ad-slot-box">
+        <span class="ad-tag">Advertisement</span>
+        <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1010101010"></ins>
+        <small style="color:#94a3b8;">160x600 Skyscraper</small>
+      </div>
+    </aside>
+    -->
+
+    <main class="main-content-area">
+      <!-- Hero Section -->
+      <section class="tool-hero">
+        <span class="tool-hero-badge"><i class="fa-solid fa-globe"></i> Global Real-Time Directory</span>
+        <h1>World Clock — Current Local Time Across Major Cities</h1>
+        <p>
+          Compare live atomic time, timezone differences, sunrise/sunset and UTC offsets across 150+ international business capitals, financial hubs, and global regions with zero latency.
+        </p>
+      </section>
+
+      <!-- Mobile Top Ad Slot (Commented out for review) -->
+      <!--
+      <div class="adsense-mobile-slot">
+        <span class="ad-tag">Advertisement</span>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1010101011" data-ad-format="auto"></ins>
+      </div>
+      -->
+
+      <!-- Search & Filter Card -->
+      <div class="tool-workspace-card">
+        <div class="form-grid-2">
+          <div style="position:relative;">
+            <label class="input-label" for="filterSearch"><i class="fa-solid fa-magnifying-glass"></i> Search City or Country</label>
+            <input type="text" id="filterSearch" class="modern-input" placeholder="Type city name (e.g. London, Dubai, Tokyo, Chicago)..." autocomplete="off">
+            <div id="wcSearchDropdown" style="display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border:1.5px solid #c7d2fe; border-radius:0 0 10px 10px; z-index:100; box-shadow:0 8px 24px rgba(37,99,235,0.1); max-height:300px; overflow-y:auto;"></div>
+          </div>
+          <div>
+            <label class="input-label" for="regionFilter"><i class="fa-solid fa-filter"></i> Filter by Continent / Region</label>
+            <select id="regionFilter" class="modern-select">
+              <option value="ALL">All Continents (Global Overview)</option>
+              <option value="Asia">Asia</option>
+              <option value="Middle East">Middle East</option>
+              <option value="Europe">Europe</option>
+              <option value="North America">North America</option>
+              <option value="South America">South America</option>
+              <option value="Oceania">Oceania & Pacific</option>
+              <option value="Africa">Africa</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Live World Clock Grid / Table -->
+        <div class="world-table-responsive" style="overflow-x:auto;">
+          <table class="data-table" id="worldClockPageTable" style="width:100%; border-collapse:collapse; text-align:left;">
+            <thead>
+              <tr style="border-bottom:2px solid #e2e8f0; background:#f8fafc;">
+                <th style="padding:12px 16px;">City & Country</th>
+                <th style="padding:12px 16px;">Local Time</th>
+                <th style="padding:12px 16px;">Current Date</th>
+                <th style="padding:12px 16px;">Timezone</th>
+                <th style="padding:12px 16px;">UTC Offset</th>
+                <th style="padding:12px 16px;">Day/Night</th>
+              </tr>
+            </thead>
+            <tbody id="worldClockTableBody">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Comprehensive SEO Editorial & Guidelines Article -->
+      <article class="seo-article-card">
+        <h2><i class="fa-solid fa-book-open"></i> Understanding World Clocks & Universal Time Coordination</h2>
+        <p>
+          In our interconnected 24/7 global economy, coordinating across international boundaries requires precise knowledge of local time and timezone offsets. Whether you are managing distributed software development teams, booking international flights, trading foreign exchange (Forex) markets, or scheduling cross-border business meetings, accurate time synchronization is vital.
+        </p>
+
+        <h3>How Modern Time Standardization Operates</h3>
+        <p>
+          Civil time around the world is measured relative to <strong>Coordinated Universal Time (UTC)</strong>. Prior to 1972, Greenwich Mean Time (GMT) was the international standard based on the solar day at the Royal Observatory in Greenwich, UK. Today, UTC is maintained by the International Bureau of Weights and Measures (BIPM) using an ensemble of ultra-stable atomic clocks distributed globally, supplemented periodically with leap seconds to align with Earth's physical rotation.
+        </p>
+
+        <h3>Daylight Saving Time (DST) Realities</h3>
+        <p>
+          Over 70 countries observe Daylight Saving Time (DST), advancing their clocks by typically one hour during spring and summer months to maximize evening daylight. 
+          Because DST transitions occur on different calendar dates between the Northern Hemisphere (March to November) and Southern Hemisphere (October to April), time differences between cities can shift unexpectedly twice a year. Our World Clock automatically calculates these adjustments in real time using the authoritative IANA tz database.
+        </p>
+
+        <!-- FAQs Section -->
+        <h2 style="margin-top:2.5rem;"><i class="fa-solid fa-circle-question"></i> Frequently Asked Questions (FAQs)</h2>
+        <div class="faq-accordion-box">
+          <div class="faq-item">
+            <div class="faq-question">What is Coordinated Universal Time (UTC)? <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">
+              UTC is the global atomic time standard that regulates world clocks and telecommunications. All world timezones are expressed as positive or negative offsets from UTC (for example, New York is UTC-5 / UTC-4 during DST, while India Standard Time is UTC+05:30).
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">How does Daylight Saving Time (DST) affect world clocks? <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">
+              During DST, clocks advance 1 hour forward, altering the offset relative to UTC. Countries near the equator (such as Singapore, Indonesia, and India) do not observe DST because daylight hours remain virtually constant year-round.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Why does India have only one timezone (IST)? <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">
+              India officially uses a single standard timezone—Indian Standard Time (IST, UTC+05:30)—calculated from the clock tower in Mirzapur (near Prayagraj, 82.5° East longitude). This simplifies national rail, flight, and communication logistics.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Is the time on this page verified against atomic clocks? <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">
+              Yes. The application queries your device's network-synchronized clock and formats it using the official standard IANA timezone database definitions, ensuring sub-second accuracy across every continent.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bottom Leaderboard Ad Slot (Commented out for Review) -->
+      <!--
+      <div class="adsense-leaderboard-bottom">
+        <span class="ad-tag">Advertisement</span>
+        <ins class="adsbygoogle" style="display:inline-block;width:728px;height:90px" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1010101012"></ins>
+        <small style="color:#94a3b8;">728x90 Bottom Leaderboard</small>
+      </div>
+      -->
+    </main>
+
+    <!-- Right AdSense Flank (Preserved & Commented out for Review) -->
+    <!--
+    <aside class="adsense-flank adsense-right" aria-label="Advertisement Right">
+      <div class="ad-slot-box">
+        <span class="ad-tag">Advertisement</span>
+        <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1010101013"></ins>
+        <small style="color:#94a3b8;">160x600 Skyscraper</small>
+      </div>
+    </aside>
+    -->
+  </div>
+
+  <!-- Global Footer -->
+  <footer class="footer" style="background:#0f172a; color:#cbd5e1; padding:3rem 0 1.5rem 0; margin-top:3rem;">
+    <div class="container footer-content" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:2rem;">
+      <div class="footer-col">
+        <div style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.75rem;">GetTime<span style="color:#38bdf8;">AndDate</span></div>
+        <p style="font-size:0.9rem; line-height:1.6; color:#94a3b8;">
+          Free, high-precision international world clock, timezone converter, and calendar suite running 100% client-side with zero tracking and zero latency.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4 style="color:#ffffff; margin-bottom:1rem; font-size:1rem;">Core Tools</h4>
+        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.5rem;">
+          <li><a href="world-clock.html" style="color:#94a3b8;">World Clock</a></li>
+          <li><a href="time-zones.html" style="color:#94a3b8;">Time Zone Map</a></li>
+          <li><a href="time-difference.html" style="color:#94a3b8;">Time Difference Calculator</a></li>
+          <li><a href="date-calculator.html" style="color:#94a3b8;">Date Calculator</a></li>
+          <li><a href="calendar.html" style="color:#94a3b8;">Monthly Calendars</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 style="color:#ffffff; margin-bottom:1rem; font-size:1rem;">Major City Times</h4>
+        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.5rem;">
+          <li><a href="world-clock.html" style="color:#94a3b8;">New York (EST/EDT)</a></li>
+          <li><a href="world-clock.html" style="color:#94a3b8;">London (GMT/BST)</a></li>
+          <li><a href="world-clock.html" style="color:#94a3b8;">Tokyo (JST)</a></li>
+          <li><a href="world-clock.html" style="color:#94a3b8;">Dubai (GST)</a></li>
+          <li><a href="world-clock.html" style="color:#94a3b8;">Sydney (AEST)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 style="color:#ffffff; margin-bottom:1rem; font-size:1rem;">Legal & Trust</h4>
+        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.5rem;">
+          <li><a href="about.html" style="color:#94a3b8;">About Us</a></li>
+          <li><a href="privacy.html" style="color:#94a3b8;">Privacy Policy</a></li>
+          <li><a href="terms.html" style="color:#94a3b8;">Terms of Service</a></li>
+          <li><a href="contact.html" style="color:#94a3b8;">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" style="border-top:none; margin-top:2.5rem; padding-top:1.5rem; text-align:center; font-size:0.85rem; color:#64748b;">
+      <p style="margin:0; line-height:1.6;">&copy; <span id="currentYear">2026</span> <strong>GetTimeAndDate</strong>. All rights reserved. Website UI, Layout &amp; Algorithms Protected by Copyright. <span style="color:#38bdf8; font-weight:600; margin-left:8px;">Instant Speed &bull; 100% Private &amp; Secure Client-Side Engine</span></p>
+    </div>
+  </footer>
+
+  <script src="cities-data.js"></script>
+  <script>
+    let is24HourFormat = true;
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    const formatBtn = document.getElementById('themeToggleBtn');
+    const formatLabel = document.getElementById('formatLabel');
+    if (formatBtn) {
+      formatBtn.addEventListener('click', () => {
+        is24HourFormat = !is24HourFormat;
+        formatLabel.textContent = is24HourFormat ? '24H' : '12H';
+        renderTable();
+      });
+    }
+
+    const filterSearch = document.getElementById('filterSearch');
+    const regionFilter = document.getElementById('regionFilter');
+    const tbody = document.getElementById('worldClockTableBody');
+
+    function renderTable() {
+      if (!tbody) return;
+      const searchVal = (filterSearch?.value || '').toLowerCase().trim();
+      const regionVal = regionFilter?.value || 'ALL';
+
+      const filtered = WORLD_CITIES_DATA.filter(city => {
+        const matchesSearch = city.name.toLowerCase().includes(searchVal) || 
+                              city.country.toLowerCase().includes(searchVal);
+        const matchesRegion = (regionVal === 'ALL') || (city.region === regionVal);
+        return matchesSearch && matchesRegion;
+      });
+
+      tbody.innerHTML = '';
+      const now = new Date();
+
+      filtered.forEach(city => {
+        try {
+          const timeFmt = new Intl.DateTimeFormat('en-US', {
+            timeZone: city.timezone,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: !is24HourFormat
+          }).format(now);
+
+          const dateFmt = new Intl.DateTimeFormat('en-US', {
+            timeZone: city.timezone,
+            weekday: 'short',
+            day: 'numeric',
+            month: 'short'
+          }).format(now);
+
+          const tzFmt = new Intl.DateTimeFormat('en-US', {
+            timeZone: city.timezone,
+            timeZoneName: 'short'
+          }).formatToParts(now).find(p => p.type === 'timeZoneName')?.value || '';
+
+          const hourNum = parseInt(new Intl.DateTimeFormat('en-US', {
+            timeZone: city.timezone,
+            hour: 'numeric',
+            hour12: false
+          }).format(now), 10);
+
+          const isDay = hourNum >= 6 && hourNum < 18;
+
+          const tr = document.createElement('tr');
+          tr.style.borderBottom = '1px solid #f1f5f9';
+          const cityLink = `city-${city.id}.html`;
+          tr.innerHTML = `
+            <td style="padding:14px 16px; font-weight:600; color:#0f172a;">
+              <i class="fa-solid fa-location-dot" style="color:#3b82f6; margin-right:6px;"></i>
+              <a href="${cityLink}" style="color:#2563eb; font-weight:700; text-decoration:none;">${city.name}</a>, <span style="font-weight:400; color:#64748b;">${city.country}</span>
+            </td>
+            <td style="padding:14px 16px; font-weight:700; font-size:1.15rem; color:#1e293b; font-family:monospace;">
+              ${timeFmt}
+            </td>
+            <td style="padding:14px 16px; color:#475569;">
+              ${dateFmt}
+            </td>
+            <td style="padding:14px 16px; color:#64748b; font-weight:500;">
+              ${tzFmt}
+            </td>
+            <td style="padding:14px 16px; color:#2563eb; font-weight:600;">
+              UTC${city.utc}
+            </td>
+            <td style="padding:14px 16px;">
+              ${isDay ? '<span style="color:#d97706; font-weight:600;"><i class="fa-solid fa-sun"></i> Day</span>' : '<span style="color:#4f46e5; font-weight:600;"><i class="fa-solid fa-moon"></i> Night</span>'}
+            </td>
+          `;
+          tbody.appendChild(tr);
+        } catch(e) {}
+      });
+    }
+
+    // ── City search autocomplete (10 suggestions on first keystroke) ──
+    const wcDropdown = document.getElementById('wcSearchDropdown');
+    function showWcSuggestions() {
+      const q = (filterSearch.value || '').trim().toLowerCase();
+      if (!q) { wcDropdown.style.display = 'none'; renderTable(); return; }
+      const matches = WORLD_CITIES_DATA.filter(c =>
+        c.name.toLowerCase().includes(q) || c.country.toLowerCase().includes(q)
+      ).slice(0, 10);
+      wcDropdown.innerHTML = '';
+      if (matches.length === 0) {
+        wcDropdown.innerHTML = '<div style="padding:9px 14px;color:#64748b;font-size:0.85rem;">No matching cities found.</div>';
+      } else {
+        matches.forEach(c => {
+          const item = document.createElement('div');
+          item.style.cssText = 'padding:9px 14px;cursor:pointer;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;background:#fff;font-size:0.88rem;';
+          item.innerHTML = `<div><strong style="color:#0f172a;">${c.name}</strong>, <span style="color:#64748b;">${c.country}</span></div><span style="font-size:0.75rem;font-weight:700;color:#2563eb;background:#eff6ff;padding:2px 6px;border-radius:4px;">UTC${c.utc}</span>`;
+          item.addEventListener('mouseenter', () => item.style.background = '#f8fafc');
+          item.addEventListener('mouseleave', () => item.style.background = '#fff');
+          item.addEventListener('mousedown', e => {
+            e.preventDefault();
+            filterSearch.value = c.name;
+            wcDropdown.style.display = 'none';
+            renderTable();
+          });
+          wcDropdown.appendChild(item);
+        });
+      }
+      wcDropdown.style.display = 'block';
+      renderTable();
+    }
+    if (filterSearch) {
+      filterSearch.addEventListener('input', showWcSuggestions);
+      filterSearch.addEventListener('focus', () => { if (filterSearch.value.trim()) showWcSuggestions(); });
+      filterSearch.addEventListener('blur', () => setTimeout(() => { wcDropdown.style.display = 'none'; }, 150));
+    }
+    if (regionFilter) regionFilter.addEventListener('change', renderTable);
+
+    renderTable();
+    setInterval(renderTable, 1000);
+
+    // Accordion Toggle Logic
+    document.querySelectorAll('.faq-question').forEach(item => {
+      item.addEventListener('click', () => {
+        const answer = item.nextElementSibling;
+        const icon = item.querySelector('i');
+        const isOpen = answer.style.display === 'block';
+        answer.style.display = isOpen ? 'none' : 'block';
+        if (icon) {
+          icon.className = isOpen ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-up';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

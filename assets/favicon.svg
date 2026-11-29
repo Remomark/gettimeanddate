@@ -1,0 +1,32 @@
+<svg viewBox="0 0 48 48" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gtdBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="50%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="gtdAccentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <!-- Modern Dynamic Outer Ring -->
+  <circle cx="24" cy="24" r="21" stroke="url(#gtdBrandGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="115 15"/>
+  <circle cx="24" cy="24" r="16.5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Cardinal Time/Date Markers -->
+  <circle cx="24" cy="11.5" r="1.8" fill="#2563eb"/>
+  <circle cx="36.5" cy="24" r="1.8" fill="#0284c7"/>
+  <circle cx="24" cy="36.5" r="1.8" fill="#06b6d4"/>
+  <circle cx="11.5" cy="24" r="1.8" fill="#2563eb"/>
+  <!-- Clock Hands (10:10 precision position) -->
+  <line x1="24" y1="24" x2="17" y2="17" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="24" y1="24" x2="31" y2="17" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Dynamic Gold Seconds Hand / Compass Needle -->
+  <line x1="21.5" y1="27" x2="28" y2="19" stroke="url(#gtdAccentGrad)" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Center Jewel Hub -->
+  <circle cx="24" cy="24" r="3.2" fill="#1e293b"/>
+  <circle cx="24" cy="24" r="1.2" fill="#ffffff"/>
+  <!-- Spark/Date Accent Node -->
+  <circle cx="39" cy="9" r="3.5" fill="url(#gtdAccentGrad)"/>
+  <path d="M39 7.2V10.8M37.2 9H40.8" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round"/>
+</svg>

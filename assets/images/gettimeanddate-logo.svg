@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Gradient: Deep Oceanic Indigo to Vibrant Blue -->
+    <linearGradient id="clockBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="50%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+
+    <!-- Glowing Rim Gradient -->
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+
+    <!-- Gold Accent for Calendar/Hands -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+
+    <!-- Drop Shadow Filter for Rich App Icon Depth -->
+    <filter id="iconShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0f172a" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Squircle App Icon Base (Google Search / Favicon Standard) -->
+  <rect x="24" y="24" width="464" height="464" rx="116" fill="url(#clockBgGrad)" filter="url(#iconShadow)"/>
+
+  <!-- Dial Outer Ring -->
+  <circle cx="256" cy="256" r="190" fill="none" stroke="url(#rimGrad)" stroke-width="12" opacity="0.9"/>
+  <circle cx="256" cy="256" r="172" fill="#0f172a" fill-opacity="0.45"/>
+
+  <!-- Subtle Latitude / Longitude World Time Globe Lines -->
+  <ellipse cx="256" cy="256" rx="90" ry="172" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6,6" opacity="0.4"/>
+  <line x1="84" y1="256" x2="428" y2="256" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6,6" opacity="0.4"/>
+
+  <!-- 12 Hour Dial Markers -->
+  <circle cx="256" cy="98" r="6" fill="#38bdf8"/>
+  <circle cx="414" cy="256" r="6" fill="#38bdf8"/>
+  <circle cx="256" cy="414" r="6" fill="#38bdf8"/>
+  <circle cx="98" cy="256" r="6" fill="#38bdf8"/>
+
+  <circle cx="335" cy="119" r="4" fill="#94a3b8" opacity="0.75"/>
+  <circle cx="393" cy="177" r="4" fill="#94a3b8" opacity="0.75"/>
+  <circle cx="393" cy="335" r="4" fill="#94a3b8" opacity="0.75"/>
+  <circle cx="335" cy="393" r="4" fill="#94a3b8" opacity="0.75"/>
+  <circle cx="177" cy="393" r="4" fill="#94a3b8" opacity="0.75"/>
+  <circle cx="119" cy="335" r="4" fill="#94a3b8" opacity="0.75"/>
+  <circle cx="119" cy="177" r="4" fill="#94a3b8" opacity="0.75"/>
+  <circle cx="177" cy="119" r="4" fill="#94a3b8" opacity="0.75"/>
+
+  <!-- The "Date" Sub-Dial Badge (3 o'clock Calendar Aperture) -->
+  <rect x="306" y="234" width="68" height="44" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="340" y="265" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="22" font-weight="800" fill="#f8fafc" text-anchor="middle">28</text>
+
+  <!-- Precision Clock Hands (Hour & Minute Pointing to 10:10 - Master Watchmaker Layout) -->
+  <!-- Hour Hand -->
+  <line x1="256" y1="256" x2="182" y2="168" stroke="#f8fafc" stroke-width="12" stroke-linecap="round"/>
+  <!-- Minute Hand -->
+  <line x1="256" y1="256" x2="338" y2="152" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+  <!-- Second Hand (Vibrant Gold) with Counterweight -->
+  <line x1="228" y1="292" x2="256" y2="256" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="256" y1="256" x2="256" y2="114" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="256" cy="114" r="5" fill="#f59e0b"/>
+
+  <!-- Center Pin Jewel -->
+  <circle cx="256" cy="256" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="3.5"/>
+  <circle cx="256" cy="256" r="6" fill="#f8fafc"/>
+</svg>
