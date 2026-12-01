@@ -10,18 +10,18 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
   <!-- Google tag (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FRNKQMMTG"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W3PL9EMKCT"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-6FRNKQMMTG');
+    gtag('config', 'G-W3PL9EMKCT');
   </script>
 
   <!-- Google AdSense Script (Commented out for AdSense review) -->
   <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
 
-  <link rel="stylesheet" href="style.css?v=2.0">
+  <link rel="stylesheet" href="style.css?v=3.0">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <!-- FAQ Schema Structured Data for Google Rich Snippets -->
@@ -108,6 +108,7 @@
           </a>
         </div>
         <div class="banner-area"></div>
+        <button id="mobileMenuBtn" class="btn-mobile-menu" aria-label="Toggle Navigation Menu">&#9776;</button>
       </div>
     </div>
 
@@ -158,6 +159,13 @@
         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1010101011" data-ad-format="auto"></ins>
       </div>
       -->
+
+      <!-- Personal World Clock (Live Analog Clocks) -->
+      <div class="tool-workspace-card" style="margin-bottom: 1.5rem;">
+        <div id="analogClocksGrid" class="analog-clocks-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
 
       <!-- Search & Filter Card -->
       <div class="tool-workspace-card">
@@ -316,7 +324,7 @@
     </div>
   </footer>
 
-  <script src="cities-data.js"></script>
+  <script src="cities-data.js?v=3.0"></script>
   <script>
     let is24HourFormat = true;
     document.getElementById('currentYear').textContent = new Date().getFullYear();
@@ -446,8 +454,89 @@
     }
     if (regionFilter) regionFilter.addEventListener('change', renderTable);
 
+    // ── Personal World Clock (Live Analog Clocks) ──
+    const analogClocksGrid = document.getElementById('analogClocksGrid');
+    const personalCityIds = ['mumbai', 'newyork', 'london', 'tokyo'];
+
+    function buildAnalogClockSvg(hour, min, sec, isNight) {
+      const hourAngle = ((hour % 12) + min / 60) * 30;
+      const minAngle = (min + sec / 60) * 6;
+      const secAngle = sec * 6;
+
+      const bg = isNight ? '#1e293b' : '#ffffff';
+      const border = isNight ? '#334155' : '#cbd5e1';
+      const numColor = isNight ? '#e2e8f0' : '#334155';
+      const handColor = isNight ? '#f8fafc' : '#0f172a';
+      const secColor = isNight ? '#f59e0b' : '#ef4444';
+
+      let nums = '';
+      for (let n = 1; n <= 12; n++) {
+        const ang = (n * 30 - 90) * (Math.PI / 180);
+        const x = 60 + 42 * Math.cos(ang);
+        const y = 60 + 42 * Math.sin(ang) + 3.5;
+        nums += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${numColor}" font-size="9.5" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">${n}</text>`;
+      }
+
+      return `
+        <svg viewBox="0 0 120 120" width="116" height="116" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="${bg}" stroke="${border}" stroke-width="2.5"/>
+          ${nums}
+          <line x1="60" y1="60" x2="60" y2="30" stroke="${handColor}" stroke-width="3.2" stroke-linecap="round" transform="rotate(${hourAngle.toFixed(2)} 60 60)"/>
+          <line x1="60" y1="60" x2="60" y2="19" stroke="${handColor}" stroke-width="2.2" stroke-linecap="round" transform="rotate(${minAngle.toFixed(2)} 60 60)"/>
+          <line x1="60" y1="68" x2="60" y2="16" stroke="${secColor}" stroke-width="1.3" stroke-linecap="round" transform="rotate(${secAngle.toFixed(2)} 60 60)"/>
+          <circle cx="60" cy="60" r="3.2" fill="${secColor}"/>
+        </svg>
+      `;
+    }
+
+    function renderAnalogClocks() {
+      if (!analogClocksGrid || typeof WORLD_CITIES_DATA === 'undefined') return;
+      const now = new Date();
+      analogClocksGrid.innerHTML = '';
+
+      personalCityIds.forEach(id => {
+        const city = WORLD_CITIES_DATA.find(c => c.id === id);
+        if (!city) return;
+        try {
+          const parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: city.timezone,
+            weekday: 'short',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          }).formatToParts(now);
+
+          const wk = parts.find(p => p.type === 'weekday')?.value || '';
+          const h = parseInt(parts.find(p => p.type === 'hour')?.value || '0', 10) % 24;
+          const m = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
+          const s = parseInt(parts.find(p => p.type === 'second')?.value || '0', 10);
+          const isNight = h < 6 || h >= 18;
+          const timeStr = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
+          const card = document.createElement('a');
+          card.href = `city-${city.id}.html`;
+          card.className = 'analog-clock-card';
+          card.innerHTML = `
+            <div class="analog-clock-svg">${buildAnalogClockSvg(h, m, s, isNight)}</div>
+            <div class="analog-clock-city">${city.name}</div>
+            <div class="analog-clock-digital">${wk} ${timeStr}</div>
+          `;
+          analogClocksGrid.appendChild(card);
+        } catch (e) {}
+      });
+    }
+
+    renderAnalogClocks();
     renderTable();
-    setInterval(renderTable, 1000);
+    setInterval(() => {
+      renderAnalogClocks();
+      renderTable();
+    }, 1000);
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').then((reg) => reg.update()).catch(() => {});
+    }
 
     // Accordion Toggle Logic
     document.querySelectorAll('.faq-question').forEach(item => {
@@ -462,5 +551,6 @@
       });
     });
   </script>
+  <script src="nav-mobile.js?v=3.0"></script>
 </body>
 </html>

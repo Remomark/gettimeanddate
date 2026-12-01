@@ -9,7 +9,7 @@
   <link rel="canonical" href="http://localhost:8086/city-singapore.html">
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="style.css?v=2.0">
+  <link rel="stylesheet" href="style.css?v=3.0">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <script type="application/ld+json">
@@ -30,12 +30,12 @@
   }
   </script>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FRNKQMMTG"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W3PL9EMKCT"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-6FRNKQMMTG');
+    gtag('config', 'G-W3PL9EMKCT');
   </script>
   <!-- Google Search Console Verification Placeholder -->
   <meta name="google-site-verification" content="GSC_VERIFICATION_TOKEN_PENDING">
@@ -90,6 +90,7 @@
           </a>
         </div>
         <div class="banner-area"></div>
+        <button id="mobileMenuBtn" class="btn-mobile-menu" aria-label="Toggle Navigation Menu">&#9776;</button>
       </div>
     </div>
 
@@ -427,8 +428,8 @@
     </div>
   </footer>
 
-  <script src="cities-data.js"></script>
-  <script src="holidays.js"></script>
+  <script src="cities-data.js?v=3.0"></script>
+  <script src="holidays.js?v=3.0"></script>
   <script>
     (function () {
       const targetTz = "Asia/Singapore";
@@ -537,5 +538,6 @@
       setInterval(updateCityClock, 1000);
     })();
   </script>
+  <script src="nav-mobile.js?v=3.0"></script>
 </body>
 </html>

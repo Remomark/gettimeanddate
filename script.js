@@ -28,8 +28,9 @@
   let is24HourFormat = true;
   let homeCity = WORLD_CITIES_DATA.find(c => c.isHome) || WORLD_CITIES_DATA[0];
   let favoriteCityIds = JSON.parse(localStorage.getItem('tad_favorites') || '["newyork", "london", "tokyo", "dubai", "sydney"]');
-  let calCurrentYear = 2026;
-  let calCurrentMonth = 10; // 0-indexed: 10 is Nov
+  const _todayInit = new Date();
+  let calCurrentYear = _todayInit.getFullYear();
+  let calCurrentMonth = _todayInit.getMonth();
   let calSelectedCountry = "India";
 
   // Elements
@@ -203,6 +204,11 @@
 
     // Event listeners
     setupEventListeners();
+
+    // Register Network-First Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').then((reg) => reg.update()).catch(() => {});
+    }
 
     // Auto-detect city if navigated via ?autolocate=1 from another page
     try {
@@ -589,6 +595,8 @@
     function renderCalendar(year, month) {
     calCurrentYear = year;
     calCurrentMonth = month;
+    if (calYearInput) calYearInput.value = year;
+    if (calMonthSelect) calMonthSelect.value = String(month);
 
     const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     calendarViewHeader.textContent = `Calendar for ${monthNames[month]} ${year}`;

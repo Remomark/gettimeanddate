@@ -4541,3 +4541,269 @@ body {
   transform: none !important;
   outline: none !important;
 }
+
+/* ============================================================
+   WORLD CLOCK ANALOG CLOCKS GRID
+   ============================================================ */
+.analog-clocks-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  justify-items: center;
+  align-items: start;
+}
+
+.analog-clock-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  padding: 0.85rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  width: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.analog-clock-card:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.1);
+}
+
+.analog-clock-svg {
+  margin-bottom: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.analog-clock-city {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.2rem;
+}
+
+.analog-clock-digital {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+/* ============================================================
+   MOBILE HAMBURGER MENU & CENTERED RESPONSIVE LAYOUT
+   ============================================================ */
+.btn-mobile-menu {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.btn-mobile-menu:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+@media (max-width: 1024px) {
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .top-nav {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-direction: row !important;
+    width: 100% !important;
+    gap: 12px !important;
+  }
+
+  .btn-mobile-menu {
+    display: inline-flex !important;
+  }
+
+  .main-nav-bar {
+    display: none !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    border-top: 1px solid #e2e8f0 !important;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12) !important;
+  }
+
+  .main-nav-bar.mobile-open {
+    display: block !important;
+  }
+
+  .main-nav-bar .nav-links {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    padding: 10px 0 !important;
+    overflow: visible !important;
+  }
+
+  .main-nav-bar .nav-links li {
+    width: 100% !important;
+  }
+
+  .main-nav-bar .nav-links li a {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 10px 14px !important;
+    font-size: 0.95rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  html, body {
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+  }
+
+  .page-layout-wrapper,
+  .main-content-area,
+  .main-layout,
+  .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  .page-layout-wrapper {
+    padding: 0 10px !important;
+  }
+
+  .main-layout,
+  .main-content-area {
+    padding: 12px 6px 28px !important;
+  }
+
+  .card,
+  .tool-workspace-card,
+  .seo-article-card,
+  .legal-card,
+  .tool-hero,
+  .hero-live-time-card {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .tool-hero {
+    text-align: center !important;
+    padding: 1.5rem 1rem !important;
+  }
+
+  .tool-hero h1 {
+    font-size: 1.35rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .tool-hero p {
+    font-size: 0.88rem !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .analog-clocks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.75rem !important;
+  }
+
+  .analog-clock-svg svg {
+    width: 92px !important;
+    height: 92px !important;
+  }
+
+  .glance-cards-grid,
+  .favorites-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .card-head,
+  .section-title-bar {
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
+
+/* ============================================================
+   SOFT SLATE HEADER THEME (LIGHTER & EASY ON THE EYES)
+   ============================================================ */
+.header,
+.top-nav-wrap,
+.main-nav-bar {
+  background: #283548 !important;
+  border-bottom-color: #334155 !important;
+}
+
+.brand-main-title {
+  color: #f8fafc !important;
+}
+
+.brand-main-title .brand-accent {
+  color: #38bdf8 !important;
+}
+
+.brand-subtitle {
+  color: #cbd5e1 !important;
+}
+
+.nav-links li a {
+  color: #e2e8f0 !important;
+  background: transparent !important;
+}
+
+.nav-links li a:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.nav-links li.active a,
+.nav-links li a.active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+.btn-mobile-menu {
+  background: #334155 !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+
+.btn-mobile-menu:hover {
+  background: #475569 !important;
+}
+
+@media (max-width: 1024px) {
+  .main-nav-bar.mobile-open {
+    background: #283548 !important;
+    border-top-color: #334155 !important;
+  }
+}

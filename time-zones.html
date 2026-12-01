@@ -10,15 +10,15 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
   <!-- Google tag (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FRNKQMMTG"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W3PL9EMKCT"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-6FRNKQMMTG');
+    gtag('config', 'G-W3PL9EMKCT');
   </script>
 
-  <link rel="stylesheet" href="style.css?v=2.0">
+  <link rel="stylesheet" href="style.css?v=3.0">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
@@ -217,6 +217,7 @@
           </a>
         </div>
         <div class="banner-area"></div>
+        <button id="mobileMenuBtn" class="btn-mobile-menu" aria-label="Toggle Navigation Menu">&#9776;</button>
       </div>
     </div>
     <nav class="main-nav-bar">
@@ -486,7 +487,7 @@
   <!-- ══════════════════════════════════════════
        SCRIPTS — loaded AFTER DOM is ready
   ══════════════════════════════════════════ -->
-  <script src="cities-data.js"></script>
+  <script src="cities-data.js?v=3.0"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
   <script>
@@ -812,5 +813,6 @@
     setupCitySearch();
     setInterval(updatePopupTime, 1000);
   </script>
+  <script src="nav-mobile.js?v=3.0"></script>
 </body>
 </html>
